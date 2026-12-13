@@ -16,7 +16,7 @@ Hechos el esqueleto de extremo a extremo (issue #2), la cobertura CVT (issue #3)
 - `swarm_drone`: `DroneController` y el nodo `drone_<id>`. El dron densifica el dominio (`src/domain.cpp`) y avanza hacia el centroide de su celda con el último estado conocido de cada vecino, a través de la capa de seguridad. Olvida a los vecinos que no publican en `neighbor_timeout`, proyecta su posición por dead reckoning y señala un `drone_id` duplicado, ante el que el nodo termina con error fatal. El nodo solo publica su estado, sin markers. Los tests usan el bus falso `test/fake_bus.hpp` y la mano de referencia `test/test_hand.hpp` (10 m, para que quepan 40 drones separados `r_safe`).
 - `swarm_client`: conversión de landmarks, mano falsa (estática o animada, abriendo y cerrando el puño; `pixi run fake-hand [static|animated]`), vista del enjambre (`SwarmView`, sin rclpy, y el nodo `swarm_view`; `pixi run swarm-view`) y la configuración de RViz2.
 
-Hecha también la issue #8: el `README.md` explica el despliegue y el guion de la defensa, y `config/fastdds_overlay.xml` es el perfil de Fast DDS de ejemplo. Queda la issue #7 (visión), que probablemente no se haga: la mano falsa la sustituye.
+Hecha también la issue #8: el `README.md` explica el proyecto, sus comandos y el despliegue, y `config/fastdds_overlay.xml` es el perfil de Fast DDS de ejemplo. Queda la issue #7 (visión), que probablemente no se haga: la mano falsa la sustituye.
 
 ## Despliegue
 
